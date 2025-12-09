@@ -1,0 +1,37 @@
+{% extends 'base.html' %}
+{% block content %}
+<section class="intern-dashboard" style="padding: 30px;">
+  <h2>Intern Dashboard</h2>
+
+  <div style="margin-bottom: 15px;">
+    <a href="{{ url_for('admin_dashboard') }}" style="background:#555;color:#fff;padding:8px 15px;border-radius:5px;text-decoration:none;margin-right:10px;">⬅ Back to Dashboard</a>
+    <a href="{{ url_for('apply_internship') }}" style="background:#28a745;color:#fff;padding:8px 15px;border-radius:5px;text-decoration:none;margin-right:10px;">+ Apply Internship</a>
+    <a href="{{ url_for('apply_task') }}" style="background:#007bff;color:#fff;padding:8px 15px;border-radius:5px;text-decoration:none;">+ Apply Task</a>
+  </div>
+
+  {% if tasks %}
+  <table border="1" cellspacing="0" cellpadding="8" style="width:100%;border-collapse:collapse;text-align:left;">
+    <thead style="background:#f2f2f2;">
+      <tr>
+        <th>Task Title</th>
+        <th>Description</th>
+        <th>Deadline</th>
+        <th>Status</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for task in tasks %}
+      <tr>
+        <td>{{ task.task_title }}</td>
+        <td>{{ task.description }}</td>
+        <td>{{ task.deadline }}</td>
+        <td>{{ task.status or 'Pending' }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  {% else %}
+  <p>No tasks assigned yet.</p>
+  {% endif %}
+</section>
+{% endblock %}

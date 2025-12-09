@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin - Intern Performance Dashboard</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <style>
+    body {
+      font-family: "Poppins", sans-serif;
+      background-color: #f4f6fc;
+      margin: 0;
+      padding: 0;
+      color: #333;
+    }
+
+    header {
+      background-color: #003366;
+      color: #fff;
+      text-align: center;
+      padding: 20px 0;
+      font-size: 28px;
+      font-weight: 600;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.15);
+    }
+
+    .container {
+      width: 90%;
+      max-width: 1200px;
+      margin: 40px auto;
+    }
+
+    .card {
+      background-color: #fff;
+      padding: 30px;
+      margin-bottom: 30px;
+      border-radius: 15px;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+      text-align: center;
+      transition: 0.3s;
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 5px 15px rgba(0,0,0,0.15);
+    }
+
+    h2 {
+      color: #003366;
+      margin-bottom: 15px;
+    }
+
+    .chart-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+      gap: 30px;
+      justify-items: center;
+      align-items: center;
+    }
+
+    canvas {
+      width: 100% !important;
+      height: 300px !important;
+    }
+
+    footer {
+      background-color: #003366;
+      color: #fff;
+      text-align: center;
+      padding: 15px;
+      font-size: 14px;
+      margin-top: 50px;
+    }
+
+   
+    .progress-bar-container {
+      width: 80%;
+      margin: 20px auto;
+      background: #e0e0e0;
+      border-radius: 25px;
+      overflow: hidden;
+      height: 25px;
+    }
+
+    .progress-bar {
+      height: 100%;
+      background-color: #4CAF50;
+      width: 70%;
+      line-height: 25px;
+      color: white;
+      text-align: center;
+      font-size: 14px;
+    }
+
+    .login-note {
+      text-align: center;
+      margin-bottom: 40px;
+      font-weight: 500;
+      color: #555;
+    }
+  </style>
+</head>
+<body>
+
+  <header>Admin Performance Dashboard</header>
+
+  <div class="container">
+    <p class="login-note"> Logged in as <strong>Admin</strong> | Monitoring intern performance (Graphical Summary)</p>
+
+    <div class="card">
+      <h2>Overall Internship Progress</h2>
+      <div class="progress-bar-container">
+        <div class="progress-bar" style="width: 80%;">80% Completed</div>
+      </div>
+      <p>8 out of 10 tasks completed across all interns</p>
+    </div>
+
+   
+    <div class="card">
+      <h2>Intern Performance Overview</h2>
+      <div class="chart-grid">
+        <div>
+          <h3>Task Completion by Week</h3>
+          <canvas id="barChart"></canvas>
+        </div>
+
+        <div>
+          <h3>Task Status Distribution</h3>
+          <canvas id="pieChart"></canvas>
+        </div>
+
+        <div>
+          <h3>Skill Improvement Analysis</h3>
+          <canvas id="radarChart"></canvas>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer>© 2025 Virtual Internship Management System | Admin Panel</footer>
+
+  <script>
+  
+    const barCtx = document.getElementById('barChart').getContext('2d');
+    new Chart(barCtx, {
+      type: 'bar',
+      data: {
+        labels: ['Week 1', 'Week 2', 'Week 3', 'Week 4'],
+        datasets: [{
+          label: 'Tasks Completed',
+          data: [3, 5, 6, 8],
+          backgroundColor: '#007bff',
+          borderRadius: 6
+        }]
+      },
+      options: {
+        plugins: {
+          legend: { display: false },
+          title: { display: true, text: 'Weekly Task Performance' }
+        },
+        scales: {
+          y: { beginAtZero: true, title: { display: true, text: 'Tasks' } },
+          x: { title: { display: true, text: 'Weeks' } }
+        }
+      }
+    });
+
+    const pieCtx = document.getElementById('pieChart').getContext('2d');
+    new Chart(pieCtx, {
+      type: 'doughnut',
+      data: {
+        labels: ['Completed', 'In Progress', 'Pending'],
+        datasets: [{
+          data: [65, 25, 10],
+          backgroundColor: ['#28a745', '#ffc107', '#dc3545']
+        }]
+      },
+      options: {
+        plugins: {
+          legend: { position: 'bottom' },
+          title: { display: true, text: 'Task Status Summary' }
+        },
+        cutout: '65%'
+      }
+    });
+
+    const radarCtx = document.getElementById('radarChart').getContext('2d');
+    new Chart(radarCtx, {
+      type: 'radar',
+      data: {
+        labels: ['Technical', 'Communication', 'Teamwork', 'Punctuality', 'Creativity'],
+        datasets: [{
+          label: 'Skill Growth (%)',
+          data: [85, 70, 80, 75, 65],
+          backgroundColor: 'rgba(0, 102, 204, 0.2)',
+          borderColor: '#003366',
+          borderWidth: 2,
+          pointBackgroundColor: '#003366'
+        }]
+      },
+      options: {
+        scales: {
+          r: {
+            angleLines: { display: false },
+            suggestedMin: 0,
+            suggestedMax: 100
+          }
+        },
+        plugins: {
+          legend: { position: 'bottom' },
+          title: { display: true, text: 'Skill Development Metrics' }
+        }
+      }
+    });
+  </script>
+
+</body>
+</html>
+

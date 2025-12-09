@@ -1,0 +1,144 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<style>
+  body {
+    background-color: #f2f6ff;
+    font-family: "Poppins", sans-serif;
+  }
+
+  .task-container {
+    max-width: 850px;
+    margin: 60px auto;
+    background: #ffffff;
+    padding: 40px 50px;
+    border-radius: 20px;
+    box-shadow: 0 6px 20px rgba(0, 64, 128, 0.1);
+    border-top: 6px solid #004aad;
+  }
+
+  .task-container h2 {
+    text-align: center;
+    color: #003366;
+    font-size: 28px;
+    margin-bottom: 30px;
+    font-weight: 600;
+  }
+
+  .task-form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  label {
+    font-weight: 600;
+    color: #003366;
+    margin-bottom: 6px;
+  }
+
+  input[type="text"],
+  select,
+  textarea {
+    width: 100%;
+    padding: 12px 15px;
+    border: 1px solid #d0d7e2;
+    border-radius: 10px;
+    font-size: 15px;
+    background-color: #f9fbff;
+    outline: none;
+    transition: all 0.3s;
+  }
+
+  input:focus,
+  textarea:focus,
+  select:focus {
+    border-color: #004aad;
+    box-shadow: 0 0 4px rgba(0, 74, 173, 0.3);
+    background-color: #ffffff;
+  }
+
+  textarea {
+    resize: vertical;
+    min-height: 100px;
+  }
+
+  input[type="file"] {
+    padding: 10px;
+    background: #f9fbff;
+    border: 1px solid #d0d7e2;
+    border-radius: 10px;
+  }
+
+  .submit-btn {
+    background: linear-gradient(90deg, #0052d4, #4364f7, #6fb1fc);
+    color: white;
+    border: none;
+    padding: 14px;
+    border-radius: 10px;
+    font-size: 17px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s;
+  }
+
+  .submit-btn:hover {
+    background: linear-gradient(90deg, #4364f7, #6fb1fc, #00c6ff);
+    transform: translateY(-2px);
+  }
+
+  .success-msg {
+    text-align: center;
+    color: #2ecc71;
+    font-weight: 600;
+    margin-top: 15px;
+  }
+
+  .back-btn {
+    display: block;
+    margin: 25px auto 0;
+    background-color: #004aad;
+    color: #fff;
+    padding: 10px 20px;
+    border-radius: 10px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: 0.3s;
+    text-align: center;
+  }
+
+  .back-btn:hover {
+    background-color: #005ce6;
+  }
+
+  @media (max-width: 768px) {
+    .task-container {
+      padding: 30px 20px;
+    }
+  }
+</style>
+
+<div class="task-container">
+  <h2>Submit Your Task</h2>
+
+  <form class="task-form" method="POST" action="{{ url_for('submit_task') }}" enctype="multipart/form-data">
+    <label for="task_name">Task Title</label>
+    <input type="text" name="task_name" id="task_name" placeholder="Enter the task name" required>
+
+    <label for="task_description">Description or Notes</label>
+    <textarea name="task_description" id="task_description" placeholder="Briefly describe your work or progress..." required></textarea>
+
+    <label for="task_file">Upload Your File</label>
+    <input type="file" name="task_file" id="task_file" accept=".pdf,.zip,.docx,.png,.jpg,.jpeg" required>
+
+    <button type="submit" class="submit-btn">Submit Task</button>
+  </form>
+
+  {% if message %}
+  <p class="success-msg">{{ message }}</p>
+  {% endif %}
+
+  <a href="{{ url_for('intern_dashboard') }}" class="back-btn">← Back to Dashboard</a>
+</div>
+
+{% endblock %}

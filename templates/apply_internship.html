@@ -1,0 +1,129 @@
+{% extends 'base.html' %}
+{% block content %}
+<section class="form-section">
+  <h2>Apply for Internship</h2>
+
+  <!-- ✅ Floating popup message -->
+  {% with messages = get_flashed_messages() %}
+    {% if messages %}
+      <div id="popup" class="popup">
+        {{ messages[0] }}
+      </div>
+    {% endif %}
+  {% endwith %}
+
+  <form id="internshipForm" action="/apply_internship" method="POST" class="form">
+    <label for="name">Full Name:</label>
+    <input type="text" name="name" required>
+
+    <label for="email">Email Address:</label>
+    <input type="email" name="email" required>
+
+    <label for="phone">Phone Number:</label>
+    <input type="text" name="phone" required>
+
+    <label for="internship_title">Internship Title:</label>
+    <input type="text" name="internship_title" required>
+
+    <button type="submit">Submit Application</button>
+  </form>
+
+  <div class="back-btn-container">
+    <a href="{{ url_for('intern_dashboard') }}" class="back-btn">⬅ Back to Dashboard</a>
+  </div>
+</section>
+
+<style>
+.form-section {
+  max-width: 500px;
+  margin: 40px auto;
+  background: #f8f9ff;
+  padding: 30px;
+  border-radius: 15px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+h2 {
+  text-align: center;
+  color: #333;
+  margin-bottom: 20px;
+}
+form label {
+  display: block;
+  margin-bottom: 5px;
+  font-weight: 600;
+  color: #333;
+}
+form input {
+  width: 100%;
+  padding: 8px;
+  margin-bottom: 15px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+}
+button {
+  width: 100%;
+  background: #007bff;
+  color: white;
+  border: none;
+  padding: 10px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 16px;
+}
+button:hover {
+  background: #0056b3;
+}
+.back-btn-container {
+  text-align: center;
+  margin-top: 20px;
+}
+.back-btn {
+  display: inline-block;
+  background: #6c757d;
+  color: #fff;
+  padding: 10px 20px;
+  border-radius: 8px;
+  text-decoration: none;
+  transition: 0.3s;
+}
+.back-btn:hover {
+  background: #5a6268;
+}
+
+/* ✅ Floating popup style */
+.popup {
+  position: fixed;
+  top: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  background-color: #28a745;
+  color: white;
+  padding: 12px 25px;
+  border-radius: 8px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+  z-index: 1000;
+  font-weight: 500;
+  animation: slideDown 0.5s ease-in-out;
+}
+@keyframes slideDown {
+  from { opacity: 0; transform: translate(-50%, -20px); }
+  to { opacity: 1; transform: translate(-50%, 0); }
+}
+</style>
+
+<script>
+  // ✅ Clear form after submission
+  const form = document.getElementById("internshipForm");
+  form.addEventListener("submit", () => {
+    setTimeout(() => form.reset(), 500);
+  });
+
+  // ✅ Hide popup after 3 seconds
+  const popup = document.getElementById("popup");
+  if (popup) {
+    setTimeout(() => {
+      popup.style.display = "none";
+    }, 3000);
+  }
+</script>
+{% endblock %}

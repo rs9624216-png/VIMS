@@ -1,0 +1,53 @@
+.task-table-container {
+  margin-top: 40px;
+  background: white;
+  padding: 20px;
+  border-radius: 12px;
+  box-shadow: 0px 2px 6px rgba(0, 0, 0, 0.1);
+}
+
+.task-table-container h3 {
+  color: #003366;
+  margin-bottom: 15px;
+}
+
+.task-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.task-table th,
+.task-table td {
+  padding: 12px 15px;
+  border-bottom: 1px solid #ddd;
+  text-align: center;
+}
+
+.task-table th {
+  background-color: #0052cc;
+  color: white;
+}
+
+.task-table tr:hover {
+  background-color: #f1f7ff;
+}
+
+.status {
+  padding: 4px 10px;
+  border-radius: 6px;
+  color: white;
+  font-weight: bold;
+}
+
+.status.completed {
+  background-color: #28a745;
+}
+
+.status.pending {
+  background-color: #ffc107;
+  color: #333;
+}
+
+.status.assigned {
+  background-color: #007bff;
+}

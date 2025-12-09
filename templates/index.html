@@ -1,0 +1,526 @@
+{% extends 'base.html' %}
+{% block content %}
+<style>
+  body {
+    font-family: 'Poppins', sans-serif;
+    background-color: #f4f6f9;
+    margin: 0;
+    color: #333;
+  }
+
+  /* Hero Section */
+  .hero {
+    position: relative;
+    background: url('https://img.freepik.com/free-photo/modern-office-desk-with-laptop-smartphone-other-items_23-2148131915.jpg') no-repeat center center/cover;
+    color: white;
+    text-align: center;
+    padding: 120px 20px;
+    border-bottom-left-radius: 80px;
+    border-bottom-right-radius: 80px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+    animation: fadeIn 1s ease-in-out;
+  }
+
+  .hero::before {
+    content: "";
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: rgba(0, 0, 0, 0.55);
+    border-bottom-left-radius: 80px;
+    border-bottom-right-radius: 80px;
+  }
+
+  .hero-content {
+    position: relative;
+    z-index: 2;
+  }
+
+  .hero-content h1 {
+    font-size: 2.8rem;
+    font-weight: 700;
+    margin-bottom: 15px;
+  }
+
+  .hero-content p {
+    font-size: 1.2rem;
+    opacity: 0.95;
+    margin-bottom: 25px;
+  }
+
+  .btn-primary {
+    background-color: #ffffff;
+    color: #004aad;
+    font-weight: bold;
+    text-decoration: none;
+    padding: 12px 30px;
+    border-radius: 30px;
+    transition: all 0.3s ease;
+  }
+
+  .btn-primary:hover {
+    background-color: #004aad;
+    color: #fff;
+  }
+
+  /* About Us */
+  .about-us {
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    flex-wrap: wrap;
+    padding: 80px 20px;
+    background-color: #ffffff;
+  }
+
+  .about-text {
+    flex: 1;
+    min-width: 320px;
+    max-width: 550px;
+    padding: 20px;
+  }
+
+  .about-text h2 {
+    color: #004aad;
+    font-size: 2rem;
+    margin-bottom: 20px;
+  }
+
+  .about-text p {
+    font-size: 1.1rem;
+    line-height: 1.7;
+    color: #555;
+    margin-bottom: 15px;
+    text-align: justify;
+  }
+
+  .about-text ul {
+    list-style: disc;
+    padding-left: 25px;
+  }
+
+  .about-text li {
+    margin-bottom: 10px;
+    line-height: 1.6;
+  }
+
+  .about-image {
+    flex: 1;
+    min-width: 320px;
+    max-width: 500px;
+    text-align: center;
+  }
+
+  .about-image img {
+    width: 100%;
+    border-radius: 20px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+  }
+
+  /* Interior Design Section */
+  .interior-art {
+    text-align: center;
+    background-color: #fff;
+    padding: 80px 20px;
+  }
+
+  .interior-art h2 {
+    font-size: 2rem;
+    color: #004aad;
+    font-weight: 700;
+    margin-bottom: 20px;
+  }
+
+  .interior-art .intro-text {
+    font-size: 1.1rem;
+    color: #333;
+    max-width: 900px;
+    margin: 0 auto 60px;
+    line-height: 1.6;
+  }
+
+  .interior-boxes {
+    display: flex;
+    justify-content: center;
+    align-items: stretch;
+    flex-wrap: wrap;
+    gap: 40px;
+  }
+
+  .interior-box {
+    background-color: #fff;
+    border: 1.5px solid #ccc;
+    border-radius: 20px;
+    width: 480px;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    padding: 30px;
+    transition: all 0.3s ease-in-out;
+    box-shadow: 0 5px 10px rgba(0,0,0,0.08);
+  }
+
+  .interior-box:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.12);
+  }
+
+  .icon-circle {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    background-color: #004aad;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-shrink: 0;
+  }
+
+  .icon-circle i {
+    font-size: 40px;
+    color: #fff;
+  }
+
+  .text-content h3 {
+    color: #004aad;
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin-bottom: 10px;
+  }
+
+  .text-content p {
+    font-size: 1rem;
+    color: #333;
+    line-height: 1.6;
+    text-align: left;
+  }
+
+  @media (max-width: 900px) {
+    .interior-boxes {
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .interior-box {
+      width: 90%;
+      flex-direction: column;
+      text-align: center;
+    }
+
+    .text-content p {
+      text-align: center;
+    }
+  }
+
+  /* Our Services */
+  .services {
+    background: linear-gradient(135deg, #e6f2ff, #f4faff);
+    padding: 80px 20px;
+    text-align: center;
+  }
+
+  .services h2 {
+    font-size: 2rem;
+    color: #004aad;
+    margin-bottom: 40px;
+  }
+
+  .service-cards {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 35px;
+  }
+
+  .service-card {
+    background-color: #fff;
+    border-radius: 15px;
+    width: 320px;
+    padding: 25px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    transition: transform 0.3s ease;
+  }
+
+  .service-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 12px 25px rgba(0,0,0,0.15);
+  }
+
+  .service-card img {
+    width: 80px;
+    margin-bottom: 15px;
+  }
+
+  .service-card h3 {
+    color: #004aad;
+    margin-bottom: 10px;
+    font-size: 1.3rem;
+  }
+
+  .service-card p {
+    font-size: 1rem;
+    color: #555;
+    line-height: 1.6;
+  }
+
+  /* Footer */
+  footer {
+    background-color: #002b5c;
+    color: white;
+    padding: 40px 20px;
+    text-align: center;
+    border-top-left-radius: 60px;
+    border-top-right-radius: 60px;
+  }
+
+  .footer-content h3 {
+    margin-bottom: 15px;
+    font-size: 1.5rem;
+  }
+
+  .social-icons {
+    margin-top: 15px;
+  }
+
+  .social-icons a {
+    color: white;
+    margin: 0 10px;
+    text-decoration: none;
+    font-size: 1.5rem;
+    transition: color 0.3s ease;
+  }
+
+  .social-icons a:hover {
+    color: #00c6ff;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(-20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @media (max-width: 768px) {
+    .about-us {
+      flex-direction: column;
+      text-align: center;
+    }
+    .about-image img {
+      width: 90%;
+    }
+    .features, .service-cards {
+      flex-direction: column;
+      align-items: center;
+    }
+    .feature, .service-card {
+      width: 90%;
+    }
+  }
+</style>
+
+<!-- Hero Section -->
+<section class="hero">
+  <div class="hero-content">
+    <h1>Welcome to the Virtual Internship Management System</h1>
+    <p>Streamline your internship programs — manage interns, tasks, and performance all in one place.</p>
+    <a href="{{ url_for('register') }}" class="btn-primary">Get Started</a>
+  </div>
+</section>
+
+<!-- About Us -->
+<section class="about-us">
+  <div class="about-text">
+    <h2>About Us</h2>
+    <p><strong>Virtual Internship Management System (VIMS)</strong> is designed to bridge the gap between academia and industry by providing a digital platform for managing virtual internships efficiently.</p>
+    <ul>
+      <li>Monitor intern performance seamlessly.</li>
+      <li>Encourage collaboration between students and mentors.</li>
+      <li>Ensure transparency in internship progress.</li>
+    </ul>
+  </div>
+  <div class="about-image">
+    <img src="https://www.kaplaninternational.com/files/styles/medium/public/icons/internships-illustrations.jpg?itok=n6yGvbz-" alt="About Us">
+  </div>
+</section>
+
+<!-- Virtual Internship Management System Section -->
+<section class="vims-admin-intern">
+  <div class="vims-container">
+    <h2>VIRTUAL INTERNSHIP MANAGEMENT SYSTEM</h2>
+    <p class="intro-text">
+      Virtual Internship Management System (VIMS) simplifies the internship process by connecting 
+      <strong>Admins</strong> and <strong>Interns</strong> on one digital platform. From registration to evaluation, 
+      VIMS ensures smooth communication, progress tracking, and efficient management for all users.
+    </p>
+
+    <div class="vims-boxes">
+      <!-- Admin Box -->
+      <div class="vims-box">
+        <div class="icon-circle">
+          <img src="https://cdn-icons-png.flaticon.com/512/3135/3135715.png" alt="Admin Icon">
+        </div>
+        <div class="text-content">
+          <h3>ADMIN</h3>
+          <p>
+            The Admin module provides complete control over the internship workflow. 
+            Admins can register tutors and interns, assign roles, monitor task submissions, 
+            and analyze performance reports. This ensures efficient coordination and 
+            real-time tracking of internship activities.
+          </p>
+        </div>
+      </div>
+
+      <!-- Intern Box -->
+      <div class="vims-box">
+        <div class="icon-circle">
+          <img src="https://cdn-icons-png.flaticon.com/512/3135/3135783.png" alt="Intern Icon">
+        </div>
+        <div class="text-content">
+          <h3>INTERN</h3>
+          <p>
+            The Intern dashboard provides easy access to assigned tasks, submission uploads, 
+            and feedback from tutors. Interns can view progress, interact with mentors, and 
+            receive evaluations digitally — making the learning experience smoother and transparent.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  /* VIMS Admin & Intern Section */
+  .vims-admin-intern {
+    text-align: center;
+    background-color: #fff;
+    padding: 80px 20px;
+  }
+
+  .vims-admin-intern h2 {
+    font-size: 2rem;
+    color: #004aad;
+    font-weight: 700;
+    margin-bottom: 20px;
+  }
+
+  .vims-admin-intern .intro-text {
+    font-size: 1.1rem;
+    color: #333;
+    max-width: 900px;
+    margin: 0 auto 60px;
+    line-height: 1.6;
+  }
+
+  .vims-boxes {
+    display: flex;
+    justify-content: center;
+    align-items: stretch;
+    flex-wrap: wrap;
+    gap: 40px;
+  }
+
+  .vims-box {
+    background-color: #fff;
+    border: 1.5px solid #ddd;
+    border-radius: 20px;
+    width: 480px;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    padding: 30px;
+    transition: all 0.3s ease-in-out;
+    box-shadow: 0 5px 10px rgba(0, 0, 0, 0.08);
+  }
+
+  .vims-box:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.12);
+  }
+
+  .icon-circle {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    background-color: #004aad;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-shrink: 0;
+  }
+
+  .icon-circle img {
+    width: 60px;
+    height: 60px;
+    object-fit: contain;
+  }
+
+  .text-content h3 {
+    color: #004aad;
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin-bottom: 10px;
+  }
+
+  .text-content p {
+    font-size: 1rem;
+    color: #333;
+    line-height: 1.6;
+    text-align: left;
+  }
+
+  @media (max-width: 900px) {
+    .vims-boxes {
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .vims-box {
+      width: 90%;
+      flex-direction: column;
+      text-align: center;
+    }
+
+    .text-content p {
+      text-align: center;
+    }
+  }
+</style>
+
+<!-- Our Services -->
+<section class="services">
+  <h2>Our Services</h2>
+  <div class="service-cards">
+    <div class="service-card">
+      <img src="https://cdn-icons-png.flaticon.com/512/3135/3135715.png" alt="">
+      <h3>Internship Setup</h3>
+      <p>We help organizations digitize internship programs with easy onboarding and setup.</p>
+    </div>
+    <div class="service-card">
+      <img src="https://cdn-icons-png.flaticon.com/512/3094/3094838.png" alt="">
+      <h3>Mentor Guidance</h3>
+      <p>Expert mentors ensure proper training and skill enhancement for all interns.</p>
+    </div>
+    <div class="service-card">
+      <img src="https://cdn-icons-png.flaticon.com/512/3570/3570079.png" alt="">
+      <h3>Performance Reports</h3>
+      <p>Track intern growth with automated and detailed performance reports.</p>
+    </div>
+    <div class="service-card">
+      <img src="https://cdn-icons-png.flaticon.com/512/484/484167.png" alt="">
+      <h3>Notifications</h3>
+      <p>Stay updated with instant notifications about tasks, deadlines, and meetings.</p>
+    </div>
+    <div class="service-card">
+      <img src="https://cdn-icons-png.flaticon.com/512/3208/3208707.png" alt="">
+      <h3>Document Management</h3>
+      <p>Upload, manage, and share reports and certificates in one secure space.</p>
+    </div>
+    <div class="service-card">
+      <img src="https://cdn-icons-png.flaticon.com/512/3190/3190553.png" alt="">
+      <h3>Analytics Dashboard</h3>
+      <p>Gain insights with powerful analytics and visual dashboards for better management.</p>
+    </div>
+  </div>
+</section>
+
+<script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+{% endblock %}

@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VIMS - Virtual Internship Management System</title>
+
+  <!-- CSS Files -->
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/base.css') }}">
+
+  <style>
+    /* ==========================
+       GLOBAL STYLES
+    ========================== */
+    body {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      background-color: #f4f6f9;
+      color: #333;
+    }
+
+    header nav {
+      background-color: #004080;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px 50px;
+      color: #fff;
+      flex-wrap: wrap;
+    }
+
+    .logo {
+      font-size: 22px;
+      font-weight: bold;
+      letter-spacing: 1px;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 25px;
+      margin: 0;
+      padding: 0;
+    }
+
+    nav ul li a {
+      color: #fff;
+      text-decoration: none;
+      font-weight: 500;
+      transition: color 0.3s ease;
+    }
+
+    nav ul li a:hover {
+      color: #00cc66;
+    }
+
+    /* ==========================
+       FOOTER SECTION
+    ========================== */
+    footer {
+      background-color: #003366;
+      color: #fff;
+      margin-top: 50px;
+    }
+
+    .footer-container {
+      display: flex;
+      justify-content: space-around;
+      flex-wrap: wrap;
+      padding: 50px 80px;
+      background-color: #004080;
+      gap: 30px;
+    }
+
+    .footer-column {
+      flex: 1 1 250px;
+      min-width: 250px;
+      max-width: 300px;
+    }
+
+    .footer-column h3 {
+      border-bottom: 2px solid #00cc66;
+      padding-bottom: 10px;
+      margin-bottom: 20px;
+      font-size: 18px;
+      font-weight: 600;
+    }
+
+    .footer-column ul {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    .footer-column ul li {
+      margin: 10px 0;
+    }
+
+    .footer-column ul li a {
+      color: #ffffff;
+      text-decoration: none;
+      transition: 0.3s;
+    }
+
+    .footer-column ul li a:hover {
+      color: #00cc66;
+    }
+
+    .footer-contact p {
+      margin: 8px 0;
+      font-size: 14px;
+    }
+
+    .footer-contact strong {
+      color: #00cc66;
+    }
+
+    .footer-icon {
+      color: #00cc66;
+      margin-right: 8px;
+    }
+
+    .footer-bottom {
+      background-color: #00264d;
+      text-align: center;
+      padding: 15px;
+      font-size: 14px;
+    }
+
+    .footer-bottom a {
+      color: #00cc66;
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    /* ==========================
+       RESPONSIVE DESIGN
+    ========================== */
+    @media (max-width: 992px) {
+      header nav {
+        flex-direction: column;
+        text-align: center;
+        padding: 15px 20px;
+      }
+
+      nav ul {
+        flex-direction: column;
+        gap: 10px;
+        margin-top: 10px;
+      }
+
+      .footer-container {
+        padding: 40px 40px;
+      }
+
+      .footer-column {
+        text-align: center;
+      }
+
+      .footer-contact p {
+        font-size: 13px;
+      }
+    }
+
+    @media (max-width: 600px) {
+      header nav {
+        padding: 10px 15px;
+      }
+
+      .logo {
+        font-size: 20px;
+      }
+
+      nav ul {
+        flex-direction: column;
+        gap: 8px;
+      }
+
+      .footer-container {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        padding: 30px 20px;
+      }
+
+      .footer-column {
+        width: 100%;
+        max-width: 100%;
+      }
+
+      .footer-bottom {
+        font-size: 13px;
+        padding: 10px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- ==========================
+       HEADER / NAVBAR
+  ========================== -->
+  <header>
+    <nav>
+      <div class="logo">VIMS</div>
+      <ul>
+        <li><a href="{{ url_for('index') }}">Home</a></li>
+        <li><a href="{{ url_for('about') }}">About</a></li>
+        <li><a href="{{ url_for('contact') }}">Contact</a></li>
+
+        {% if session.get('user_type') == 'admin' or session.get('logged_in') %}
+         
+          <li class="nav-item"><a class="btn btn-light-btn-sm" href="{{ url_for('login') }}">Login</a></li>
+        
+        {% else %}
+          <li><a href="{{ url_for('logout') }}">Logout</a></li>
+        {% endif %}
+      </ul>
+    </nav>
+  </header>
+
+  <!-- ==========================
+       MAIN CONTENT
+  ========================== -->
+  <main>
+    {% block content %}
+    {% endblock %}
+  </main>
+
+  <!-- ==========================
+       FOOTER SECTION
+  ========================== -->
+  <footer>
+    <div class="footer-container">
+      <div class="footer-column">
+        <h3>Internship Cell</h3>
+        <p>
+          GeeksforGeeks offers a Technical Content Engineer Internship for students.
+          Gain remote experience, improve your skills, and earn a stipend while
+          working with a leading global tech platform.
+        </p>
+      </div>
+
+      <div class="footer-column">
+        <h3>Useful Links</h3>
+        <ul>
+          <li><a href="#">Virtual Teacher</a></li>
+          <li><a href="#">Intern Interface</a></li>
+          <li><a href="#">Intern Department</a></li>
+          <li><a href="#">IT Sector</a></li>
+          <li><a href="#">Computer Uses</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-column footer-contact">
+        <h3>Contact Us</h3>
+        <p><span class="footer-icon">📍</span>Adisil, Howrah, West Bengal 711102</p>
+        <p><span class="footer-icon">📞</span><strong>+91 1234567890</strong></p>
+        <p><span class="footer-icon">✉️</span>vims@gmail.com</p>
+        <p><strong>Visitor Count:</strong> 600,004</p>
+      </div>
+
+      <div class="footer-column">
+        <h3>Policies</h3>
+        <ul>
+          <li><a href="#">Copyright Policy</a></li>
+          <li><a href="#">Privacy Policy</a></li>
+          <li><a href="#">Linking Policy</a></li>
+          <li><a href="#">Terms of Use</a></li>
+          <li><a href="#">Disclaimer</a></li>
+          <li><a href="#">FAQ</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      © {{ current_year if current_year else '2025' }} Internship Cell | Chief Minister’s Office, West Bengal |
+      Designed & Developed by <a href="#">VIMS</a>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,135 @@
+{% extends 'base.html' %}
+{% block content %}
+<style>
+.admin-container {
+  max-width: 1200px;
+  margin: 40px auto;
+  padding: 30px;
+  background: #ffffff;
+  border-radius: 16px;
+  box-shadow: 0 6px 25px rgba(0, 0, 0, 0.1);
+  font-family: 'Poppins', sans-serif;
+}
+
+.admin-header {
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+.admin-header h2 {
+  color: #003366;
+  font-size: 32px;
+  font-weight: 700;
+}
+
+.nav-links {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+  margin-bottom: 30px;
+}
+
+.nav-links a {
+  background-color: #003366;
+  color: white;
+  padding: 10px 20px;
+  border-radius: 8px;
+  text-decoration: none;
+  transition: 0.3s ease;
+}
+
+.nav-links a:hover {
+  background-color: #0059b3;
+}
+
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 20px;
+}
+
+.admin-card {
+  background: #f4f8ff;
+  border-radius: 12px;
+  padding: 25px;
+  text-align: center;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+  transition: all 0.3s ease;
+}
+
+.admin-card:hover {
+  background: #e8f0ff;
+  transform: translateY(-5px);
+}
+
+.admin-card h3 {
+  font-size: 20px;
+  color: #003366;
+  margin-bottom: 10px;
+}
+
+.admin-card p {
+  font-size: 16px;
+  color: #555;
+}
+
+.action-btns {
+  text-align: center;
+  margin-top: 40px;
+}
+
+.action-btns a {
+  margin: 10px;
+  padding: 12px 25px;
+  border-radius: 8px;
+  font-size: 16px;
+  text-decoration: none;
+  background-color: #2196F3;
+  color: white;
+  transition: 0.3s ease;
+}
+
+.action-btns a:hover {
+  background-color: #1976D2;
+}
+</style>
+
+<div class="admin-container">
+  <div class="admin-header">
+    <h2>Admin Dashboard</h2>
+    <p>Manage Interns, Tasks, and Performance Insights</p>
+  </div>
+
+  <div class="nav-links">
+    <a href="/admin_dashboard">Admin Home</a>
+    <a href="/dashboard">Intern Dashboard</a>
+    <a href="/manage_tasks">Manage Tasks</a>
+    <a href="/logout">Logout</a>
+  </div>
+
+  <div class="dashboard-grid">
+    <div class="admin-card">
+      <h3>Total Interns</h3>
+      <p>{{ total_interns }}</p>
+    </div>
+    <div class="admin-card">
+      <h3>Active Projects</h3>
+      <p>{{ active_projects }}</p>
+    </div>
+    <div class="admin-card">
+      <h3>Pending Approvals</h3>
+      <p>{{ pending_approvals }}</p>
+    </div>
+    <div class="admin-card">
+      <h3>Total Tasks</h3>
+      <p>{{ total_tasks }}</p>
+    </div>
+  </div>
+
+  <div class="action-btns">
+    <a href="/add_intern">Add New Intern</a>
+    <a href="/add_task">Add Task</a>
+    <a href="/view_reports">View Reports</a>
+  </div>
+</div>
+{% endblock %}

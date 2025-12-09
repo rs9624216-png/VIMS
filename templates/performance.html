@@ -1,0 +1,82 @@
+{% extends 'base.html' %}
+{% block content %}
+<style>
+.performance {
+  max-width: 700px;
+  margin: 60px auto;
+  background: #ffffff;
+  border-radius: 16px;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+  padding: 30px;
+  text-align: center;
+  transition: all 0.3s ease;
+}
+.performance:hover {
+  box-shadow: 0 6px 30px rgba(0,0,0,0.15);
+}
+.performance h2 {
+  font-size: 28px;
+  color: #333;
+  margin-bottom: 25px;
+  font-weight: 700;
+}
+canvas {
+  margin-top: 15px;
+  width: 100% !important;
+  height: 300px !important;
+}
+</style>
+
+<section class="performance">
+  <h2>Intern Performance Overview</h2>
+  <canvas id="performanceChart"></canvas>
+</section>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+const ctx = document.getElementById('performanceChart');
+
+new Chart(ctx, {
+    type: 'bar',
+    data: {
+        labels: ['Task 1', 'Task 2', 'Task 3', 'Task 4'],
+        datasets: [{
+            label: 'Performance Score',
+            data: [85, 90, 75, 95],
+            backgroundColor: ['#4CAF50', '#2196F3', '#FFC107', '#E91E63'],
+            borderRadius: 8
+        }]
+    },
+    options: {
+        responsive: true,
+        plugins: {
+            legend: {
+                labels: { color: '#333', font: { size: 14, weight: 'bold' } }
+            },
+            title: {
+                display: true,
+                text: 'Task-wise Performance Metrics',
+                color: '#555',
+                font: { size: 18, weight: 'bold' }
+            }
+        },
+        scales: {
+            y: {
+                beginAtZero: true,
+                title: {
+                    display: true,
+                    text: 'Score (%)',
+                    color: '#555'
+                },
+                ticks: { color: '#555' }
+            },
+            x: {
+                ticks: { color: '#555' }
+            }
+        }
+    }
+});
+</script>
+{% endblock %}
+
+

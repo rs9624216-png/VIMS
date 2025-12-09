@@ -1,0 +1,112 @@
+{% extends 'base.html' %}
+{% block content %}
+<section class="form-section">
+  <h2>Apply / Submit Task</h2>
+
+  <!-- ✅ Success message display -->
+  {% with messages = get_flashed_messages() %}
+    {% if messages %}
+      <div class="alert">
+        {{ messages[0] }}
+      </div>
+    {% endif %}
+  {% endwith %}
+
+  <form id="taskForm" method="POST" action="/apply_task" enctype="multipart/form-data" class="form">
+    <label for="task_name">Task Name:</label>
+    <input type="text" id="task_name" name="task_name" required>
+
+    <label for="task_description">Task Description:</label>
+    <textarea id="task_description" name="task_description" rows="4" required></textarea>
+
+    <button type="submit">Submit Task</button>
+  </form>
+
+  <div class="back-btn-container">
+    <a href="{{ url_for('intern_dashboard') }}" class="back-btn">⬅ Back to Dashboard</a>
+  </div>
+</section>
+
+<style>
+.form-section {
+  max-width: 500px;
+  margin: 40px auto;
+  background: #f8f9ff;
+  padding: 30px;
+  border-radius: 15px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+h2 {
+  text-align: center;
+  color: #333;
+  margin-bottom: 20px;
+}
+form label {
+  display: block;
+  margin-bottom: 5px;
+  font-weight: 600;
+  color: #333;
+}
+form input, form textarea {
+  width: 100%;
+  padding: 8px;
+  margin-bottom: 15px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+}
+button {
+  width: 100%;
+  background: #007bff;
+  color: white;
+  border: none;
+  padding: 10px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 16px;
+}
+button:hover {
+  background: #0056b3;
+}
+.back-btn-container {
+  text-align: center;
+  margin-top: 20px;
+}
+.back-btn {
+  display: inline-block;
+  background: #6c757d;
+  color: #fff;
+  padding: 10px 20px;
+  border-radius: 8px;
+  text-decoration: none;
+  transition: 0.3s;
+}
+.back-btn:hover {
+  background: #5a6268;
+}
+
+/* ✅ Success message styling */
+.alert {
+  background-color: #d4edda;
+  color: #155724;
+  border: 1px solid #c3e6cb;
+  border-radius: 8px;
+  padding: 10px;
+  text-align: center;
+  margin-bottom: 15px;
+  font-weight: 500;
+  animation: fadeIn 0.5s ease-in-out;
+}
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(-10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+</style>
+
+<!-- ✅ Clear form after successful submission -->
+<script>
+  const form = document.getElementById("taskForm");
+  form.addEventListener("submit", () => {
+    setTimeout(() => form.reset(), 500); // clears fields after 0.5s
+  });
+</script>
+{% endblock %}

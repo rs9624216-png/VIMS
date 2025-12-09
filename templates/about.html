@@ -1,0 +1,357 @@
+{% extends 'base.html' %}
+{% block content %}
+<style>
+  body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f4f6f9;
+    color: #333;
+  }
+
+  .about-header {
+    background: linear-gradient(135deg, #004080, #0066cc);
+    color: white;
+    text-align: center;
+    padding: 60px 20px;
+    border-bottom-left-radius: 100px;
+    border-bottom-right-radius: 100px;
+    animation: fadeIn 1s ease-in-out;
+  }
+
+  .about-header h1 {
+    font-size: 2.5rem;
+    margin-bottom: 10px;
+  }
+
+  .about-header p {
+    font-size: 1.1rem;
+    opacity: 0.9;
+  }
+
+  .about-content {
+    width: 80%;
+    margin: 50px auto;
+    background: #fff;
+    padding: 40px 60px;
+    border-radius: 20px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    animation: slideUp 0.8s ease-in-out;
+  }
+
+  .about-section {
+    margin-bottom: 40px;
+  }
+
+  .about-section h2 {
+    color: #003366;
+    font-size: 1.6rem;
+    margin-bottom: 15px;
+    border-left: 5px solid #0066cc;
+    padding-left: 10px;
+  }
+
+  .about-section p {
+    font-size: 1rem;
+    line-height: 1.7;
+    text-align: justify;
+  }
+
+  ul {
+    list-style: disc;
+    padding-left: 30px;
+    margin-top: 10px;
+  }
+
+  li {
+    margin-bottom: 10px;
+    line-height: 1.6;
+  }
+
+  /* Tutor & Intern Section */
+  .vims-roles {
+    background: #eceeff;
+    padding: 70px 0;
+    border-radius: 15px;
+  }
+
+  .role-container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 40px;
+    flex-wrap: wrap;
+    width: 85%;
+    margin: 0 auto 60px;
+    background: white;
+    border-radius: 20px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+    padding: 30px;
+    transition: transform 0.3s ease;
+  }
+
+  .role-container:hover {
+    transform: translateY(-5px);
+  }
+
+  .role-container img {
+    width: 48%;
+    border-radius: 15px;
+    object-fit: contain;
+  }
+
+  .role-text {
+    width: 48%;
+  }
+
+  .role-text h2 {
+    color: #003366;
+    font-size: 1.8rem;
+    margin-bottom: 15px;
+  }
+
+  .role-text ul {
+    list-style: none;
+    padding: 0;
+  }
+
+  .role-text ul li {
+    margin-bottom: 12px;
+    font-size: 1rem;
+    line-height: 1.6;
+    display: flex;
+    align-items: center;
+  }
+
+  .role-text ul li::before {
+    content: "✔";
+    color: #0066cc;
+    font-weight: bold;
+    margin-right: 10px;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(-30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes slideUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  footer {
+    margin-top: 60px;
+  }
+
+  @media (max-width: 900px) {
+    .role-container {
+      flex-direction: column;
+      text-align: center;
+    }
+    .role-container img, .role-text {
+      width: 100%;
+    }
+  }
+
+  /* VIMS Admin & Intern Section */
+  .vims-admin-intern {
+    text-align: center;
+    background-color: #fff;
+    padding: 80px 20px;
+  }
+
+  .vims-admin-intern h2 {
+    font-size: 2rem;
+    color: #004aad;
+    font-weight: 700;
+    margin-bottom: 20px;
+  }
+
+  .vims-admin-intern .intro-text {
+    font-size: 1.1rem;
+    color: #333;
+    max-width: 900px;
+    margin: 0 auto 60px;
+    line-height: 1.6;
+  }
+
+  .vims-boxes {
+    display: flex;
+    justify-content: center;
+    align-items: stretch;
+    flex-wrap: wrap;
+    gap: 40px;
+  }
+
+  .vims-box {
+    background-color: #fff;
+    border: 1.5px solid #ddd;
+    border-radius: 20px;
+    width: 480px;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    padding: 30px;
+    transition: all 0.3s ease-in-out;
+    box-shadow: 0 5px 10px rgba(0, 0, 0, 0.08);
+  }
+
+  .vims-box:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.12);
+  }
+
+  .icon-circle {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    background-color: #004aad;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-shrink: 0;
+  }
+
+  .icon-circle img {
+    width: 60px;
+    height: 60px;
+    object-fit: contain;
+  }
+
+  .text-content h3 {
+    color: #004aad;
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin-bottom: 10px;
+  }
+
+  .text-content p {
+    font-size: 1rem;
+    color: #333;
+    line-height: 1.6;
+    text-align: left;
+  }
+
+  @media (max-width: 900px) {
+    .vims-boxes {
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .vims-box {
+      width: 90%;
+      flex-direction: column;
+      text-align: center;
+    }
+
+    .text-content p {
+      text-align: center;
+    }
+  }
+</style>
+
+<div class="about-header">
+  <h1>About VIMS</h1>
+  <p>Empowering organizations and students to manage internships digitally — efficiently, transparently, and collaboratively.</p>
+</div>
+
+<div class="about-content">
+
+  <div class="about-section">
+    <h2>Who We Are</h2>
+    <p><strong>Virtual Internship Management System (VIMS)</strong> is a comprehensive digital platform that simplifies how organizations and interns connect. It streamlines internship management processes — from applications, task assignments, and progress tracking to performance evaluation and reporting — all in one place.</p>
+  </div>
+
+  <div class="about-section">
+    <h2>Our Key Features</h2>
+    <ul>
+      <li><strong>Task Management:</strong> Assign, monitor, and review intern tasks in real time to ensure accountability and productivity.</li>
+      <li><strong>Performance Tracking:</strong> Evaluate intern performance through reports, feedback, and goal dashboards.</li>
+      <li><strong>Collaboration Tools:</strong> Enable smooth communication between mentors, administrators, and interns for better coordination.</li>
+      <li><strong>Data-Driven Insights:</strong> Access analytics and reports that help organizations make informed internship decisions.</li>
+    </ul>
+  </div>
+
+  <div class="about-section">
+    <h2>Our Mission</h2>
+    <p>At VIMS, our mission is to create a future-ready internship management experience where learning and performance go hand-in-hand — digitally, efficiently, and globally. We aim to bridge the gap between education and industry through smart, scalable, and user-friendly solutions.</p>
+  </div>
+
+</div>
+
+<!-- VIMS Admin & Intern Section -->
+<section class="vims-admin-intern">
+  <div class="vims-container">
+    <h2>VIRTUAL INTERNSHIP MANAGEMENT SYSTEM</h2>
+    <p class="intro-text">
+      Virtual Internship Management System (VIMS) simplifies the internship process by connecting 
+      <strong>Admins</strong> and <strong>Interns</strong> on one digital platform. From registration to evaluation, 
+      VIMS ensures smooth communication, progress tracking, and efficient management for all users.
+    </p>
+
+    <div class="vims-boxes">
+      <!-- Admin Box -->
+      <div class="vims-box">
+        <div class="icon-circle">
+          <img src="https://cdn-icons-png.flaticon.com/512/3135/3135715.png" alt="Admin Icon">
+        </div>
+        <div class="text-content">
+          <h3>ADMIN</h3>
+          <p>
+            The Admin module provides complete control over the internship workflow. 
+            Admins can register tutors and interns, assign roles, monitor task submissions, 
+            and analyze performance reports. This ensures efficient coordination and 
+            real-time tracking of internship activities.
+          </p>
+        </div>
+      </div>
+
+      <!-- Intern Box -->
+      <div class="vims-box">
+        <div class="icon-circle">
+          <img src="https://cdn-icons-png.flaticon.com/512/3135/3135783.png" alt="Intern Icon">
+        </div>
+        <div class="text-content">
+          <h3>INTERN</h3>
+          <p>
+            The Intern dashboard provides easy access to assigned tasks, submission uploads, 
+            and feedback from tutors. Interns can view progress, interact with mentors, and 
+            receive evaluations digitally — making the learning experience smoother and transparent.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Tutor & Intern Roles Section -->
+<section class="vims-roles">
+  <div class="role-container">
+    <img src="https://cdn-icons-png.flaticon.com/512/4313/4313416.png" alt="Tutor/Admin Role">
+    <div class="role-text">
+      <h2>For Tutors / Administrators</h2>
+      <ul>
+        <li>Monitor intern progress and performance with real-time dashboards.</li>
+        <li>Assign and track internship projects seamlessly.</li>
+        <li>Provide constructive feedback and digital certifications.</li>
+        <li>Manage internship cycles with transparency and efficiency.</li>
+        <li>Collaborate with multiple interns through a unified platform.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="role-container">
+    <div class="role-text">
+      <h2>For Interns</h2>
+      <ul>
+        <li>Access assigned tasks and submit work easily through the dashboard.</li>
+        <li>Receive mentor guidance and structured feedback.</li>
+        <li>Track progress, achievements, and milestones in real time.</li>
+        <li>Gain practical exposure and build industry-ready skills.</li>
+        <li>Earn completion certificates digitally after successful internship.</li>
+      </ul>
+    </div>
+    <img src="https://cdn-icons-png.flaticon.com/512/4615/4615776.png" alt="Intern Role">
+  </div>
+</section>
+
+{% endblock %}

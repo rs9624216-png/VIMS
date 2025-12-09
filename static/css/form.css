@@ -1,0 +1,93 @@
+body {
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(135deg, #74EBD5, #ACB6E5);
+    margin: 0;
+    min-height: 100vh;
+}
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 60px;
+    background: rgba(255, 255, 255, 0.2);
+    backdrop-filter: blur(10px);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+
+.navbar h1 {
+    font-size: 1.8rem;
+    color: #111;
+}
+
+.navbar nav a {
+    color: #2563EB;
+    text-decoration: none;
+    margin-left: 20px;
+    font-weight: 600;
+}
+
+.navbar nav a:hover {
+    color: #1E40AF;
+}
+
+.form-section {
+    display: flex;
+    justify-content: center;
+    margin-top: 50px;
+}
+
+.form-card {
+    background: #fff;
+    padding: 40px 50px;
+    border-radius: 20px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+    width: 420px;
+    text-align: left;
+}
+
+.form-card h2 {
+    text-align: center;
+    color: #2563EB;
+    margin-bottom: 25px;
+}
+
+label {
+    font-weight: 600;
+    color: #444;
+    margin-bottom: 8px;
+    display: block;
+}
+
+input {
+    width: 100%;
+    padding: 10px 14px;
+    margin-bottom: 20px;
+    border: 1.5px solid #ddd;
+    border-radius: 8px;
+    transition: 0.3s;
+}
+
+input:focus {
+    border-color: #2563EB;
+    box-shadow: 0 0 6px rgba(37,99,235,0.3);
+    outline: none;
+}
+
+button {
+    width: 100%;
+    background-color: #2563EB;
+    color: white;
+    border: none;
+    padding: 12px;
+    font-size: 16px;
+    font-weight: 600;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    background-color: #1E40AF;
+    transform: scale(1.03);
+}

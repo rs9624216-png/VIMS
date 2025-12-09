@@ -1,0 +1,130 @@
+{% extends 'base.html' %}
+{% block content %}
+<style>
+body {
+  background-color: #f2f6ff;
+  font-family: 'Poppins', sans-serif;
+}
+
+.add-internship-container {
+  max-width: 700px;
+  margin: 50px auto;
+  background: #ffffff;
+  border-radius: 16px;
+  box-shadow: 0 6px 25px rgba(0,0,0,0.1);
+  padding: 40px 50px;
+}
+
+.add-internship-container h2 {
+  text-align: center;
+  color: #003366;
+  font-weight: 700;
+  font-size: 28px;
+  margin-bottom: 30px;
+}
+
+form label {
+  display: block;
+  font-weight: 600;
+  margin-top: 15px;
+  color: #003366;
+}
+
+form input[type="text"],
+form input[type="number"] {
+  width: 100%;
+  padding: 10px 12px;
+  border: 2px solid #e0e6f0;
+  border-radius: 8px;
+  margin-top: 8px;
+  font-size: 15px;
+  transition: border 0.3s ease;
+}
+
+form input:focus {
+  border-color: #003366;
+  outline: none;
+}
+
+button[type="submit"] {
+  width: 100%;
+  background-color: #003366;
+  color: white;
+  padding: 12px 0;
+  border: none;
+  border-radius: 10px;
+  margin-top: 25px;
+  font-size: 16px;
+  font-weight: 600;
+  transition: 0.3s ease;
+}
+
+button[type="submit"]:hover {
+  background-color: #0059b3;
+}
+
+/* Back Button */
+.back-btn {
+  display: inline-block;
+  margin-top: 25px;
+  background-color: transparent;
+  border: 2px solid #003366;
+  color: #003366;
+  padding: 10px 20px;
+  border-radius: 8px;
+  text-decoration: none;
+  font-weight: 600;
+  transition: 0.3s ease;
+}
+
+.back-btn:hover {
+  background-color: #003366;
+  color: white;
+}
+
+/* Access Restriction Message */
+.access-warning {
+  max-width: 600px;
+  margin: 50px auto;
+  text-align: center;
+  color: #b71c1c;
+  font-weight: 600;
+  background: #ffeaea;
+  border: 1px solid #f5bcbc;
+  padding: 20px;
+  border-radius: 12px;
+}
+</style>
+
+{% if user.role == 'admin' %}
+<div class="dashboard-container">
+  <h2>Welcome, {{ user.name }} (ADMIN)</h2>
+</div>
+<div class="add-internship-container">
+  <h2>Add Internship</h2>
+  <form method="POST" action="/add_internship">
+
+    <label>Title:</label>
+    <input type="text" name="title" placeholder="Enter title" required>
+
+    <label>Description:</label>
+    <input type="text" name="description"  placeholder="Enter description" required>
+
+    <label>Duration:</label>
+    <input type="number" name="duration"  placeholder="Enter duration" required>
+
+    <button type="submit">Save Internship</button>
+  </form>
+
+  <div style="text-align:center;">
+    <a href="/admin_dashboard" class="back-btn">← Back to Admin Dashboard</a>
+  </div>
+</div>
+{% else %}
+<div class="access-warning">
+  <h3>Access Denied 🚫</h3>
+  <p>Only administrators can access this page.</p>
+  <a href="/dashboard" class="back-btn">Go to Dashboard</a>
+</div>
+{% endif %}
+{% endblock %}
